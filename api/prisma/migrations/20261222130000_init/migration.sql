@@ -8,4 +8,3 @@ CREATE TABLE "setup_status" (
 
     CONSTRAINT "setup_status_pkey" PRIMARY KEY ("id")
 );
-
