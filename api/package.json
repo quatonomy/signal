@@ -5,16 +5,30 @@
   "type": "module",
   "scripts": {
     "build": "tsc --project tsconfig.json",
+    "db:migrate": "prisma migrate deploy",
+    "db:reset": "prisma migrate reset --force",
+    "db:seed": "prisma db seed",
     "dev": "tsx watch src/server.ts",
     "start": "node dist/server.js"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "pg": "^8.16.3",
     "express": "^5.3.0"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.15.6",
+    "prisma": "^7.10.1",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.6"
+    },
+    "mysql2": "3.27.0"
   }
 }
