@@ -1,0 +1,38 @@
+meta {
+  name: Create incident
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/incidents
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "  Regression incident  ",
+    "serviceId": "{{incidentServiceId}}",
+    "severity": "high",
+    "status": "open"
+  }
+}
+
+script:post-response {
+  bru.setVar("incidentId", res.getBody().id);
+}
+
+tests {
+  test("creates an unassigned incident", function () {
+    expect(res.getStatus()).to.equal(201);
+    const incident = res.getBody();
+    expect(incident.id).to.be.a("string");
+    expect(incident.title).to.equal("Regression incident");
+    expect(incident.serviceId).to.equal(bru.getVar("incidentServiceId"));
+    expect(incident.severity).to.equal("high");
+    expect(incident.status).to.equal("open");
+    expect(incident.engineerId).to.equal(null);
+    expect(incident.description).to.equal(null);
+  });
+}

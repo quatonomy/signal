@@ -1,0 +1,36 @@
+meta {
+  name: Create service
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/services
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "{{serviceName}}",
+    "description": "  Created by regression tests  "
+  }
+}
+
+script:pre-request {
+  bru.setVar("serviceName", `Regression Service ${Date.now()}`);
+}
+
+script:post-response {
+  bru.setVar("serviceId", res.getBody().id);
+}
+
+tests {
+  test("creates the service with trimmed values", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getHeader("content-type")).to.include("application/json");
+    expect(res.getBody().id).to.be.a("string");
+    expect(res.getBody().name).to.equal(bru.getVar("serviceName"));
+    expect(res.getBody().description).to.equal("Created by regression tests");
+  });
+}

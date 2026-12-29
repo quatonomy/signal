@@ -1,0 +1,31 @@
+meta {
+  name: Setup service
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/services
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Regression Incident Service {{incidentRunId}}"
+  }
+}
+
+script:pre-request {
+  bru.setVar("incidentRunId", Date.now());
+}
+
+script:post-response {
+  bru.setVar("incidentServiceId", res.getBody().id);
+}
+
+tests {
+  test("creates a service for the incident tests", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

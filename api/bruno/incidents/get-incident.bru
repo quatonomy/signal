@@ -1,0 +1,19 @@
+meta {
+  name: Get incident
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/incidents/{{incidentId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns the created incident", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().id).to.equal(bru.getVar("incidentId"));
+    expect(res.getBody().title).to.equal("Regression incident");
+  });
+}

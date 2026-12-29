@@ -1,0 +1,28 @@
+meta {
+  name: Setup engineer
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/engineers
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Regression Responder",
+    "email": "responder.{{incidentRunId}}@example.com"
+  }
+}
+
+script:post-response {
+  bru.setVar("incidentEngineerId", res.getBody().id);
+}
+
+tests {
+  test("creates an engineer for the incident tests", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

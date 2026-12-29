@@ -82,6 +82,52 @@ test('duplicate engineer emails are rejected', async () => {
   assert.equal(duplicateResponse.status, 409);
 });
 
+test('services are listed with the fields needed to select one', async () => {
+  const createResponse = await createResource('/services', { name: `Search ${randomUUID()}` });
+  assert.equal(createResponse.status, 201);
+  const created = await createResponse.json();
+
+  const listResponse = await fetch(`${apiUrl}/services`);
+  assert.equal(listResponse.status, 200);
+  const services = await listResponse.json();
+  assert.deepEqual(services.find((service) => service.id === created.id), created);
+});
+
+test('engineers are listed with the fields needed to select one', async () => {
+  const suffix = randomUUID();
+  const createResponse = await createResource('/engineers', {
+    name: `Engineer ${suffix}`,
+    email: `${suffix}@example.com`,
+  });
+  assert.equal(createResponse.status, 201);
+  const created = await createResponse.json();
+
+  const listResponse = await fetch(`${apiUrl}/engineers`);
+  assert.equal(listResponse.status, 200);
+  const engineers = await listResponse.json();
+  assert.deepEqual(engineers.find((engineer) => engineer.id === created.id), created);
+});
+
+test('NUL characters are rejected as invalid input', async () => {
+  const suffix = randomUUID();
+  for (const [path, input] of [
+    ['/services', { name: `Nul\u0000 ${suffix}` }],
+    ['/services', { name: `Service ${suffix}`, description: 'Nul\u0000' }],
+    ['/engineers', { name: 'Nul\u0000', email: `${suffix}@example.com` }],
+    ['/engineers', { name: 'Engineer', email: `nul\u0000${suffix}@example.com` }],
+  ]) {
+    const response = await createResource(path, input);
+    assert.equal(response.status, 400, JSON.stringify(input));
+    assert.deepEqual(await response.json(), { error: 'Text fields must not contain NUL characters.' });
+  }
+});
+
+test('oversized bodies are rejected without exposing internals', async () => {
+  const response = await createResource('/services', { name: 'a'.repeat(200_000) });
+  assert.equal(response.status, 413);
+  assert.deepEqual(await response.json(), { error: 'Request could not be processed.' });
+});
+
 test('malformed resource identifiers are rejected', async () => {
   const response = await fetch(`${apiUrl}/services/not-a-uuid`);
   assert.equal(response.status, 400);

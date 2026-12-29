@@ -1,4 +1,4 @@
-import { InputValidationError, isObject } from '../resources/input-validation.js';
+import { InputValidationError, isObject, rejectNulCharacters } from '../resources/input-validation.js';
 
 export type EngineerCreateInput = {
   name: string;
@@ -9,6 +9,7 @@ export function parseEngineerInput(input: unknown): EngineerCreateInput {
   if (!isObject(input)) {
     throw new InputValidationError('Request body must be a JSON object.');
   }
+  rejectNulCharacters(input);
 
   if (typeof input.name !== 'string' || input.name.trim() === '') {
     throw new InputValidationError('name must be a non-empty string.');

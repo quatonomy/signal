@@ -29,18 +29,37 @@ does not yet call it. The API also exposes:
 | Method | Path | Request body |
 | --- | --- | --- |
 | `POST` | `/services` | `{"name":"Payments","description":"Payment processing"}` (`description` is optional) |
+| `GET` | `/services` | — |
 | `GET` | `/services/:id` | — |
 | `POST` | `/engineers` | `{"name":"Ada Lovelace","email":"ada@example.com"}` |
+| `GET` | `/engineers` | — |
 | `GET` | `/engineers/:id` | — |
+| `POST` | `/incidents` | `{"title":"Payments down","serviceId":"<uuid>","severity":"high","status":"open"}` |
+| `GET` | `/incidents/:id` | — |
+| `PATCH` | `/incidents/:id` | `{"engineerId":"<uuid>","status":"investigating"}` |
 
 Create requests return `201`; invalid input returns `400`, duplicate service
 names or engineer emails return `409`, and unknown IDs return `404`. IDs are
 UUIDs. Engineer emails are trimmed and normalized to lowercase.
 
+`POST /incidents` requires `title`, `serviceId`, `severity`
+and `status`; `description` and `engineerId` may be omitted or null.
+`PATCH /incidents/:id` accepts one or more of those fields. Severity values are
+`low`, `medium`, `high`, and `critical`; status values are `open`,
+`investigating`, and `resolved`. Referenced services and engineers must exist.
+
 Run `npm test` and `npm run build` in `client` to check the shell and create a
 production build. In `api/`, run `npm test` for validation and CRUD route unit
 tests or `npm run test:integration` for those unit tests plus the isolated
 PostgreSQL-backed API and Compose integration checks.
+
+### Bruno regression tests
+
+Start the local stack, then open `api/bruno/` as a collection in Bruno, select
+the `local` environment and run the collection. Run a whole folder or the whole
+collection, because later requests use IDs saved by earlier ones. Each run adds
+uniquely named `Regression` records to the local database; the API has no delete
+endpoints to remove them.
 
 ## Local development with Docker
 

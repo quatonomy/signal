@@ -1,0 +1,23 @@
+meta {
+  name: Reject malformed JSON
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{baseUrl}}/incidents
+  body: json
+  auth: none
+}
+
+body:json {
+  {bad
+}
+
+tests {
+  test("returns a JSON validation error", function () {
+    expect(res.getStatus()).to.equal(400);
+    expect(res.getHeader("content-type")).to.include("application/json");
+    expect(res.getBody().error).to.equal("Request body must be valid JSON.");
+  });
+}

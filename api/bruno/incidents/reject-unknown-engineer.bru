@@ -1,0 +1,25 @@
+meta {
+  name: Reject unknown engineer
+  type: http
+  seq: 13
+}
+
+patch {
+  url: {{baseUrl}}/incidents/{{incidentId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Should not be saved",
+    "engineerId": "00000000-0000-4000-8000-000000000000"
+  }
+}
+
+tests {
+  test("returns not found", function () {
+    expect(res.getStatus()).to.equal(404);
+    expect(res.getBody().error).to.equal("Engineer not found.");
+  });
+}
