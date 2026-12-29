@@ -1,0 +1,19 @@
+meta {
+  name: Get engineer
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/engineers/{{engineerId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns the created engineer", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().id).to.equal(bru.getVar("engineerId"));
+    expect(res.getBody().name).to.equal("Regression Engineer");
+  });
+}

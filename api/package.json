@@ -10,7 +10,7 @@
     "db:seed": "prisma db seed",
     "dev": "tsx watch src/server.ts",
     "start": "node dist/server.js",
-    "test": "tsx --test tests/unit/*.test.ts",
+    "test": "DATABASE_URL=postgresql://unused:unused@localhost:5432/unused tsx --test tests/unit/*.test.ts",
     "test:integration": "sh tests/compose.integration.sh"
   },
   "dependencies": {

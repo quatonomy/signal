@@ -1,0 +1,23 @@
+meta {
+  name: List engineers
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/engineers
+  body: none
+  auth: none
+}
+
+tests {
+  test("lists the created engineer with its selection fields", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.be.an("array");
+    const engineer = res.getBody().find((item) => item.id === bru.getVar("engineerId"));
+    expect(engineer).to.include({
+      name: "Regression Engineer",
+      email: `regression.${bru.getVar("engineerRunId")}@example.com`,
+    });
+  });
+}

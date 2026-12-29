@@ -1,0 +1,27 @@
+meta {
+  name: Reject unknown service
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/incidents
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Unknown service",
+    "serviceId": "00000000-0000-4000-8000-000000000000",
+    "severity": "low",
+    "status": "open"
+  }
+}
+
+tests {
+  test("returns not found", function () {
+    expect(res.getStatus()).to.equal(404);
+    expect(res.getBody().error).to.equal("Service not found.");
+  });
+}

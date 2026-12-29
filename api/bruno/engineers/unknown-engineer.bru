@@ -1,0 +1,18 @@
+meta {
+  name: Unknown engineer
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/engineers/00000000-0000-4000-8000-000000000000
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns not found", function () {
+    expect(res.getStatus()).to.equal(404);
+    expect(res.getBody().error).to.equal("Engineer not found.");
+  });
+}

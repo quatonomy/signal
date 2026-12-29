@@ -1,0 +1,20 @@
+meta {
+  name: Rejected updates change nothing
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/incidents/{{incidentId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("keeps the last successful update", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().title).to.equal("Regression incident");
+    expect(res.getBody().status).to.equal("resolved");
+    expect(res.getBody().engineerId).to.equal(null);
+  });
+}

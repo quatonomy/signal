@@ -3,12 +3,12 @@ import { randomUUID } from 'node:crypto';
 import express from 'express';
 import { after, before, test } from 'node:test';
 import {
-  createEngineerRouter,
+  buildEngineerRouter,
   type EngineerRecord,
   type EngineerRepository,
 } from '../../src/routes/engineers/engineer.route.js';
 import {
-  createServiceRouter,
+  buildServiceRouter,
   type ServiceRecord,
   type ServiceRepository,
 } from '../../src/routes/services/service.route.js';
@@ -50,8 +50,8 @@ const engineerRepository: EngineerRepository = {
 };
 const app = express();
 app.use(express.json());
-app.use(createServiceRouter(serviceRepository));
-app.use(createEngineerRouter(engineerRepository));
+app.use(buildServiceRouter(serviceRepository));
+app.use(buildEngineerRouter(engineerRepository));
 
 let apiUrl: string;
 const server = app.listen(0, '127.0.0.1');

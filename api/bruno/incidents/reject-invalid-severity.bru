@@ -1,0 +1,27 @@
+meta {
+  name: Reject invalid severity
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/incidents
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Bad severity",
+    "serviceId": "{{incidentServiceId}}",
+    "severity": "urgent",
+    "status": "open"
+  }
+}
+
+tests {
+  test("returns a validation error", function () {
+    expect(res.getStatus()).to.equal(400);
+    expect(res.getBody().error).to.equal("severity must be low, medium, high, or critical.");
+  });
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Reject invalid engineer email
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/engineers
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Regression Engineer",
+    "email": "not-an-email"
+  }
+}
+
+tests {
+  test("returns a validation error", function () {
+    expect(res.getStatus()).to.equal(400);
+    expect(res.getBody().error).to.equal("email must be a valid email address.");
+  });
+}

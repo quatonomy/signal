@@ -1,0 +1,24 @@
+meta {
+  name: Reject duplicate service name
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/services
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "{{serviceName}}"
+  }
+}
+
+tests {
+  test("returns a conflict", function () {
+    expect(res.getStatus()).to.equal(409);
+    expect(res.getBody().error).to.equal("A record with this unique value already exists.");
+  });
+}

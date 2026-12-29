@@ -28,7 +28,7 @@ compose up --build --detach --wait
 compose run --no-deps --rm -v "$(pwd)/tests:/app/tests:ro" api npm test
 api_url="http://$(compose port api 3000)"
 curl --fail --silent --show-error --max-time 10 "$api_url/health" >/dev/null
-API_BASE_URL="$api_url" node --test tests/resources.integration.test.mjs
+API_BASE_URL="$api_url" node --test tests/resources.integration.test.mjs tests/incidents.integration.test.mjs
 compose exec -T api node --input-type=module -e '
   import net from "node:net";
   import assert from "node:assert/strict";

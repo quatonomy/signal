@@ -1,0 +1,20 @@
+meta {
+  name: List services
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/services
+  body: none
+  auth: none
+}
+
+tests {
+  test("lists the created service with its selection fields", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.be.an("array");
+    const service = res.getBody().find((item) => item.id === bru.getVar("serviceId"));
+    expect(service).to.include({ name: bru.getVar("serviceName") });
+  });
+}

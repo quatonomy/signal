@@ -1,0 +1,18 @@
+meta {
+  name: Unknown incident
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/incidents/00000000-0000-4000-8000-000000000000
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns not found", function () {
+    expect(res.getStatus()).to.equal(404);
+    expect(res.getBody().error).to.equal("Incident not found.");
+  });
+}

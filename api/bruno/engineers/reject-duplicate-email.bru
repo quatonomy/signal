@@ -1,0 +1,25 @@
+meta {
+  name: Reject duplicate engineer email
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/engineers
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Duplicate Engineer",
+    "email": "REGRESSION.{{engineerRunId}}@EXAMPLE.COM"
+  }
+}
+
+tests {
+  test("returns a conflict regardless of email case", function () {
+    expect(res.getStatus()).to.equal(409);
+    expect(res.getBody().error).to.equal("A record with this unique value already exists.");
+  });
+}

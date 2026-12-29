@@ -1,0 +1,22 @@
+meta {
+  name: Reject empty update
+  type: http
+  seq: 11
+}
+
+patch {
+  url: {{baseUrl}}/incidents/{{incidentId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("returns a validation error", function () {
+    expect(res.getStatus()).to.equal(400);
+    expect(res.getBody().error).to.equal("Request body must contain at least one incident field.");
+  });
+}

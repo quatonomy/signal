@@ -1,0 +1,28 @@
+meta {
+  name: Assign engineer
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/incidents/{{incidentId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "engineerId": "{{incidentEngineerId}}",
+    "status": "investigating"
+  }
+}
+
+tests {
+  test("updates only the supplied fields", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().engineerId).to.equal(bru.getVar("incidentEngineerId"));
+    expect(res.getBody().status).to.equal("investigating");
+    expect(res.getBody().title).to.equal("Regression incident");
+    expect(res.getBody().severity).to.equal("high");
+  });
+}

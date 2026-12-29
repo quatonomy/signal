@@ -1,0 +1,24 @@
+meta {
+  name: Update unknown incident
+  type: http
+  seq: 17
+}
+
+patch {
+  url: {{baseUrl}}/incidents/00000000-0000-4000-8000-000000000000
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "resolved"
+  }
+}
+
+tests {
+  test("returns not found", function () {
+    expect(res.getStatus()).to.equal(404);
+    expect(res.getBody().error).to.equal("Incident not found.");
+  });
+}

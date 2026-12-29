@@ -1,0 +1,19 @@
+meta {
+  name: Get service
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/services/{{serviceId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns the created service", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().id).to.equal(bru.getVar("serviceId"));
+    expect(res.getBody().name).to.equal(bru.getVar("serviceName"));
+  });
+}
